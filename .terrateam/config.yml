@@ -1,12 +1,17 @@
-# The tree builder of the pull request branch decides for the destination branch as well, so this
-# script also runs against a checkout of the destination branch.  Keep bin/tree-builder on both
-# branches: without it here the destination branch tree build fails.  Same script on both branches
-# so a file that did not change keeps its id.
-tree_builder:
+access_control:
+  apply_require_all_dirspace_access: false
   enabled: true
-  script: |
-    #! /usr/bin/env bash
-    $TERRATEAM_ROOT/bin/tree-builder
-
+  policies:
+  - apply: []
+    plan:
+    - '*'
+    tag_query: dir:tf2
+  - apply:
+    - '*'
+    plan:
+    - '*'
+    tag_query: ''
 engine:
   name: tofu
+when_modified:
+  autoplan: false
