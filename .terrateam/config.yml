@@ -1,7 +1,9 @@
 automerge:
   enabled: true
-  delete_branch: true 
-  merge_strategy: squash
-
+  require_explicit_apply: true
+dirs:
+  database:
+    when_modified:
+      depends_on: dir:base
 engine:
   name: tofu
