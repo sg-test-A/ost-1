@@ -1,34 +1,19 @@
-# The same job as the feature tree, without the dirs: the default branch holds
-# no terraform directory.  The builders run the same steps there, so a run of
-# the default branch meets no configuration that the feature branch does not.
-#
-# The branch flow builds the tree, the configuration and the index of the
-# feature branch only when the push of the feature branch is admitted here.
-# [main] stays listed because a pull request's valid destinations come from
-# this same key.
-destination_branches:
-  - branch: 'test/*'
-  - main
-
-batch_runs:
-  enabled: true
-  max_workspaces_per_batch: 1
-  max_work_manifests_per_node: 2
-  merge_steps: by_phase
-
+# An open pull request with the tree builder on, whose apply is held open by a hook, so that the
+# test can push to the feature branch while the apply runs (RFD 2356).  The same tree builder is on
+# every branch, so a file that did not change keeps its id.
 tree_builder:
   enabled: true
-  script: '${TERRATEAM_ROOT}/bin/tree-builder'
-
-config_builder:
-  enabled: true
   script: |
-    #! /usr/bin/env python3
-    import json
-    import sys
-    config = json.loads(sys.stdin.read())
-    config.setdefault('indexer', {})['enabled'] = True
-    print(json.dumps(config))
+    #! /usr/bin/env bash
+    $TERRATEAM_ROOT/bin/tree-builder
 
 engine:
   name: tofu
+
+hooks:
+  apply:
+    pre:
+    - cmd:
+      - 'sleep'
+      - '60'
+      type: run
