@@ -1,8 +1,11 @@
 access_control:
   enabled: true
-  files:
-    other_files/README.md: []
+  policies:
+  - plan: []
+    tag_query: dir:tf2
+  - plan:
+    - '*'
+    tag_query: ''
+
 engine:
   name: tofu
-indexer:
-  enabled: true
