@@ -1,7 +1,3 @@
-resource "null_resource" "slow" {
-  triggers = { v = "1" }
-
-  provisioner "local-exec" {
-    command = "sleep 120"
-  }
+resource "null_resource" "quick" {
+  triggers = { v = "2" }
 }
