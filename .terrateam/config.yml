@@ -1,14 +1,7 @@
-when_modified:
-  autoapply: false
-  autoplan: false
-
-notifications:
-  policies:
-    - tag_query: 'dir:tf1'
-      comment_strategy: 'minimize'
-
-    - tag_query: 'dir:tf2'
-      comment_strategy: 'minimize'
-
+apply_requirements:
+  create_completed_apply_check_on_noop: false
 engine:
   name: tofu
+when_modified:
+  prechecks:
+    - user: ['!terrateam-test-user02']
