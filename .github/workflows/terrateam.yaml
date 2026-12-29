@@ -42,7 +42,7 @@
        - uses: actions/checkout@v4
        - name: Run Terrateam Action
          id: terrateam
-         uses: terrateamio/action@4504-ignore-output-only-plans
+         uses: terrateamio/action/fips@d3d3aa91ddf9afbacbd4b81f2afba97237644981
          with:
            work-token: '${{ github.event.inputs.work-token }}'
            api-base-url: '${{ github.event.inputs.api-base-url }}'
