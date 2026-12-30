@@ -13,3 +13,4 @@ output "pw" {
 # b
 resource "null_resource" "rv_b" {}
 resource "null_resource" "rv_d" {}
+resource "null_resource" "rv_f" {}
