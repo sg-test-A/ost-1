@@ -10,3 +10,5 @@ output "pw" {
   value     = var.pw
   sensitive = true
 }
+# b
+resource "null_resource" "rv_b" {}
