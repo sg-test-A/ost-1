@@ -1,1 +1,1 @@
-pw = "fp2362-secret-alpha"
+pw = "fp2362-secret-bravo"
